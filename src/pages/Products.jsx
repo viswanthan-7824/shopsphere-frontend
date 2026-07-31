@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import {
   Container, Grid, Box, Typography, Paper, FormGroup, FormControlLabel,
   Checkbox, RadioGroup, Radio, FormControl, Slider, Select, MenuItem, Button,
-  Pagination, Stack, InputLabel, CircularProgress, Skeleton
+  Pagination, Stack, InputLabel, Skeleton
 } from "@mui/material";
 import { FilterList, Refresh, GridView } from "@mui/icons-material";
 import { getProducts } from "../utils/products";

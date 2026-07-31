@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import {
   Dashboard, ShoppingBag, Folder, ShoppingCart, People, CardMembership,
-  Add, Edit, Delete, Block, CheckCircle, Warning, Category, Close, Refresh
+  Add, Edit, Delete, Warning, Refresh
 } from "@mui/icons-material";
 import { getAdminStats, getProducts, createProduct, updateProduct, deleteProduct } from "../utils/products";
 import { getCategories, createCategory, updateCategory, deleteCategory } from "../utils/categories";
