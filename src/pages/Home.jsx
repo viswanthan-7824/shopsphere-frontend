@@ -2,14 +2,14 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Container, Box, Typography, Button, Grid, Stack, Chip, Skeleton, Paper, Slider,
-  IconButton, Drawer, Card, CardContent, Avatar, TextField, InputAdornment
+  IconButton, Card, CardContent, Avatar, TextField, InputAdornment
 } from "@mui/material";
 
 
 import {
   ArrowForward, LocalShipping, Security, Replay, SupportAgent,
   SportsEsports, Work, TravelExplore, FitnessCenter, DoneAll, Devices, Bolt,
-  Settings, Close, FormatQuote, Send, ArrowBackIos, ArrowForwardIos,
+  FormatQuote, Send, ArrowBackIos, ArrowForwardIos,
   Laptop, PhoneAndroid, Headset, Watch, Memory, Cable
 } from "@mui/icons-material";
 import { getProducts } from "../utils/products";
@@ -52,9 +52,8 @@ const Home = ({ wishlist, onToggleWishlist, onAddToCart }) => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Theme Drawer state
-  const [openSettings, setOpenSettings] = useState(false);
-  const [themeIndex, setThemeIndex] = useState(0);
+  // Theme state
+  const [themeIndex] = useState(0);
   const currentTheme = colorThemes[themeIndex];
 
   // Carousel Slider state
@@ -185,104 +184,7 @@ const Home = ({ wishlist, onToggleWishlist, onAddToCart }) => {
       {/* ─── PREMIUM HERO SECTION ─── */}
       <HeroSection />
 
-      {/* ─── FLOATING SETTINGS CONTROLLER (ACCENT ACCESSIBILITY SWITCHER) ─── */}
-      <IconButton
-        onClick={() => setOpenSettings(true)}
-        sx={{
-          position: "fixed",
-          right: 24,
-          bottom: 32,
-          zIndex: 1000,
-          backgroundColor: currentTheme.secondary,
-          color: "#ffffff",
-          boxShadow: `0 8px 30px ${currentTheme.secondary}50`,
-          width: 56,
-          height: 56,
-          transition: "transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-          "&:hover": {
-            backgroundColor: currentTheme.primary,
-            transform: "scale(1.1) rotate(60deg)"
-          }
-        }}
-      >
-        <Settings sx={{ fontSize: 28 }} />
-      </IconButton>
 
-      {/* ─── ACCENT THEME MENU DRAWER ─── */}
-      <Drawer
-        anchor="right"
-        open={openSettings}
-        onClose={() => setOpenSettings(false)}
-        PaperProps={{
-          sx: {
-            width: { xs: 290, sm: 340 },
-            p: 3.5,
-            borderTopLeftRadius: 24,
-            borderBottomLeftRadius: 24,
-            boxShadow: "0 15px 40px rgba(0,0,0,0.12)"
-          }
-        }}
-      >
-        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 4 }}>
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <Box sx={{ p: 1, backgroundColor: `${currentTheme.secondary}15`, borderRadius: "10px", display: "flex" }}>
-              <PaletteIconWrapper color={currentTheme.secondary} />
-            </Box>
-            <Typography variant="h6" fontWeight={900}>
-              Accent Settings
-            </Typography>
-          </Stack>
-          <IconButton onClick={() => setOpenSettings(false)}>
-            <Close />
-          </IconButton>
-        </Stack>
-
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-          Customize the aesthetic accent profile of the storefront in real-time. Choose from the 10 curated schemes below:
-        </Typography>
-
-        <Stack spacing={1.5}>
-          {colorThemes.map((theme, i) => (
-            <Paper
-              key={theme.name}
-              elevation={0}
-              onClick={() => setThemeIndex(i)}
-              sx={{
-                p: 2,
-                borderRadius: 4,
-                border: "1px solid",
-                borderColor: themeIndex === i ? theme.secondary : "rgba(0,0,0,0.06)",
-                backgroundColor: themeIndex === i ? `${theme.secondary}0b` : "#ffffff",
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                "&:hover": {
-                  transform: "translateX(-4px)",
-                  borderColor: theme.secondary
-                }
-              }}
-            >
-              <Stack direction="row" spacing={2} alignItems="center">
-                <Box
-                  sx={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: "50%",
-                    background: theme.gradient,
-                    boxShadow: "0 2px 6px rgba(0,0,0,0.15)"
-                  }}
-                />
-                <Typography variant="subtitle2" fontWeight={themeIndex === i ? 900 : 700} color={themeIndex === i ? "text.primary" : "text.secondary"}>
-                  {theme.name}
-                </Typography>
-              </Stack>
-              {themeIndex === i && <Chip label="Active" size="small" sx={{ height: 20, fontSize: "0.65rem", fontWeight: 800, backgroundColor: theme.secondary, color: "#ffffff" }} />}
-            </Paper>
-          ))}
-        </Stack>
-      </Drawer>
 
       {/* ─── FLIPKART STYLE: TOP ROUND CATEGORY STRIP ─── */}
       <Box sx={{ backgroundColor: "#ffffff", py: 2, borderBottom: "1px solid #e2e8f0", mb: 3 }}>
@@ -948,14 +850,6 @@ const Home = ({ wishlist, onToggleWishlist, onAddToCart }) => {
       </Container>
 
     </Box>
-  );
-};
-
-const PaletteIconWrapper = ({ color }) => {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill={color}>
-      <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.25 0 2.25-1 2.25-2.25 0-.53-.21-1.01-.55-1.37-.09-.08-.18-.23-.18-.38 0-.28.22-.5.5-.5h1.73c5.1 0 9.25-4.15 9.25-9.25C22 5.61 17.51 2 12 2zm-6 11c-.83 0-1.5-.67-1.5-1.5S5.17 10 6 10s1.5.67 1.5 1.5S6.83 13 6 13zm3-4c-.83 0-1.5-.67-1.5-1.5S8.17 6 9 6s1.5.67 1.5 1.5S9.83 9 9 9zm6 0c-.83 0-1.5-.67-1.5-1.5S14.17 6 15 6s1.5.67 1.5 1.5S15.83 9 15 9zm3 4c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
-    </svg>
   );
 };
 
