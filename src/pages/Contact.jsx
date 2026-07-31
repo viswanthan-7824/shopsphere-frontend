@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Container, Paper, Typography, Box, Grid, TextField, Button, Stack, Alert, Snackbar } from "@mui/material";
-import { Email, Phone, LocationOn, Send } from "@mui/icons-material";
+import { Email, Phone, LocationOn, Send, LinkedIn } from "@mui/icons-material";
 
 const Contact = () => {
   const [name, setName] = useState("");
@@ -31,6 +31,7 @@ const Contact = () => {
     { icon: Email, title: "Email Support", desc: "viswanthan7824@gmail.com", note: "Response within 24 hours" },
     { icon: Phone, title: "Call Center", desc: "+91 82201 *****", note: "Mon - Sat: 9 AM - 6 PM" },
     { icon: LocationOn, title: "Headquarters", desc: "Ramanathapuram, Tamil Nadu", note: "Saved Address" },
+    { icon: LinkedIn, title: "LinkedIn Profile", desc: "viswanthan-t-8ab85940a", note: "Connect with me", href: "https://linkedin.com/in/viswanthan-t-8ab85940a" },
   ];
 
   return (
@@ -80,7 +81,12 @@ const Contact = () => {
                       <Typography variant="subtitle2" color="text.secondary" fontWeight={600}>
                         {detail.title}
                       </Typography>
-                      <Typography variant="body1" fontWeight={700} sx={{ mt: 0.5 }}>
+                      <Typography 
+                        variant="body1" 
+                        fontWeight={700} 
+                        sx={{ mt: 0.5 }}
+                        {...(detail.href ? { component: "a", href: detail.href, target: "_blank", rel: "noopener noreferrer", style: { color: "#1E3A8A", textDecoration: "none", display: "block" } } : {})}
+                      >
                         {detail.desc}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">

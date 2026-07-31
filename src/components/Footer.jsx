@@ -47,7 +47,7 @@ const Footer = () => {
               <IconButton color="inherit" aria-label="YouTube" href="https://youtube.com" target="_blank">
                 <YouTube />
               </IconButton>
-              <IconButton color="inherit" aria-label="LinkedIn" href="https://linkedin.com" target="_blank">
+              <IconButton color="inherit" aria-label="LinkedIn" href="https://linkedin.com/in/viswanthan-t-8ab85940a" target="_blank">
                 <LinkedIn />
               </IconButton>
             </Stack>
