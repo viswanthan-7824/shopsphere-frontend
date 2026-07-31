@@ -108,7 +108,7 @@ const AdminDashboard = ({ currentUser }) => {
     };
 
     loadData();
-  }, [activeTab]);
+  }, [activeTab, currentUser]);
 
   // Product CRUD Handlers
   const handleOpenProductDialog = (prod = null) => {

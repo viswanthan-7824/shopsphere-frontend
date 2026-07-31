@@ -97,6 +97,7 @@ const Products = ({ wishlist, onToggleWishlist, onAddToCart }) => {
     };
 
     loadProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage, searchQuery, selectedCategory, selectedBrands, priceRange, minRating, sortBy]);
 
   // Load categories list on mount
