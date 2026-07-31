@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Container, Paper, Typography, TextField, Button, Alert, Snackbar, Box, Stack, CircularProgress } from "@mui/material";
+import { Container, Paper, Typography, TextField, Button, Alert, Snackbar, Box, Stack, CircularProgress, IconButton, InputAdornment } from "@mui/material";
 import { loginUser } from "../utils/auth";
-import { Lock } from "@mui/icons-material";
+import { Lock, Visibility, VisibilityOff } from "@mui/icons-material";
 
 const Login = ({ currentUser, onLogin }) => {
   const navigate = useNavigate();
@@ -18,6 +18,10 @@ const Login = ({ currentUser, onLogin }) => {
   // Form states
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleClickShowPassword = () => setShowPassword(!showPassword);
+  const handleMouseDownPassword = (event) => event.preventDefault();
 
   // UI state
   const [loading, setLoading] = useState(false);
@@ -126,12 +130,26 @@ const Login = ({ currentUser, onLogin }) => {
               <TextField
                 fullWidth
                 label="Password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 variant="outlined"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 disabled={loading}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label="toggle password visibility"
+                        onClick={handleClickShowPassword}
+                        onMouseDown={handleMouseDownPassword}
+                        edge="end"
+                      >
+                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
               />
 
               <Button

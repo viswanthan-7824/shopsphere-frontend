@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Container, Paper, Typography, TextField, Button, Alert, Snackbar, Box, Stack, CircularProgress } from "@mui/material";
-import { LockOpen } from "@mui/icons-material";
-import axios from "axios";
+import { Container, Paper, Typography, TextField, Button, Alert, Snackbar, Box, Stack, CircularProgress, IconButton, InputAdornment } from "@mui/material";
+import { LockOpen, Visibility, VisibilityOff } from "@mui/icons-material";
+import API from "../utils/api";
 
 const Signup = ({ currentUser }) => {
   const navigate = useNavigate();
@@ -28,6 +28,12 @@ const Signup = ({ currentUser }) => {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const handleClickShowPassword = () => setShowPassword(!showPassword);
+  const handleClickShowConfirmPassword = () => setShowConfirmPassword(!showConfirmPassword);
+  const handleMouseDownPassword = (event) => event.preventDefault();
 
   const handleCloseSnackbar = () => {
     setSnackbarOpen(false);
@@ -75,8 +81,8 @@ const Signup = ({ currentUser }) => {
     }
 
     try {
-      // POST request directly using axios to backend running on port 5000
-      const response = await axios.post("http://localhost:5000/api/users/signup", {
+      // POST request directly using the configured API utility
+      const response = await API.post("/users/signup", {
         name,
         email,
         mobile,
@@ -199,23 +205,51 @@ const Signup = ({ currentUser }) => {
                 fullWidth
                 label="Password"
                 name="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 variant="outlined"
                 value={formData.password}
                 onChange={handleChange}
                 required
                 disabled={loading}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label="toggle password visibility"
+                        onClick={handleClickShowPassword}
+                        onMouseDown={handleMouseDownPassword}
+                        edge="end"
+                      >
+                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
               />
               <TextField
                 fullWidth
                 label="Confirm Password"
                 name="confirmPassword"
-                type="password"
+                type={showConfirmPassword ? "text" : "password"}
                 variant="outlined"
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 required
                 disabled={loading}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label="toggle confirm password visibility"
+                        onClick={handleClickShowConfirmPassword}
+                        onMouseDown={handleMouseDownPassword}
+                        edge="end"
+                      >
+                        {showConfirmPassword ? <VisibilityOff /> : <Visibility />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
               />
 
               <Button

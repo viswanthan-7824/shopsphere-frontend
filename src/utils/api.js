@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: process.env.REACT_APP_API_URL || "https://mern-backend-1-rtte.onrender.com/api",
 });
 
 // Automatically inject JWT token into header if available
