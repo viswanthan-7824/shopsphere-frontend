@@ -2,14 +2,14 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Container, Box, Typography, Button, Grid, Stack, Chip, Skeleton, Paper, Slider,
-  IconButton, Card, CardContent, Avatar, TextField, InputAdornment
+  IconButton, Card, CardContent, Avatar
 } from "@mui/material";
 
 
 import {
   ArrowForward, LocalShipping, Security, Replay, SupportAgent,
   SportsEsports, Work, TravelExplore, FitnessCenter, DoneAll, Devices, Bolt,
-  FormatQuote, Send, ArrowBackIos, ArrowForwardIos,
+  FormatQuote, ArrowBackIos, ArrowForwardIos,
   Laptop, PhoneAndroid, Headset, Watch, Memory, Cable
 } from "@mui/icons-material";
 import { getProducts } from "../utils/products";
@@ -98,9 +98,7 @@ const Home = ({ wishlist, onToggleWishlist, onAddToCart }) => {
   // Timer tick effect
   const [timeLeft, setTimeLeft] = useState({ hours: 4, minutes: 34, seconds: 12 });
 
-  // Newsletter Email state
-  const [emailInput, setEmailInput] = useState("");
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+
 
   useEffect(() => {
     const loadHomeData = async () => {
@@ -163,13 +161,7 @@ const Home = ({ wishlist, onToggleWishlist, onAddToCart }) => {
     setQuizResult(recommended.slice(0, 2));
   };
 
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (emailInput.trim()) {
-      setNewsletterSubscribed(true);
-      setEmailInput("");
-    }
-  };
+
 
   const trustBadges = [
     { icon: LocalShipping, title: "Free Delivery", desc: "For orders above ₹20,000", color: currentTheme.primary },
@@ -773,82 +765,6 @@ const Home = ({ wishlist, onToggleWishlist, onAddToCart }) => {
           </Grid>
         </Container>
       </Box>
-
-      {/* ─── 8. NEWSLETTER SUBSCRIPTION ─── */}
-      <Container maxWidth="lg">
-        <Paper
-          elevation={0}
-          sx={{
-            p: { xs: 4, md: 5 },
-            borderRadius: 5,
-            background: `linear-gradient(135deg, ${currentTheme.primary} 0%, #0f172a 100%)`,
-            color: "#ffffff",
-            position: "relative",
-            overflow: "hidden",
-            boxShadow: `0 12px 36px ${currentTheme.primary}25`,
-            textAlign: "center"
-          }}
-        >
-          <Box sx={{ position: "relative", zIndex: 2, maxWidth: 600, mx: "auto" }}>
-            <Typography variant="overline" sx={{ color: currentTheme.secondary, fontWeight: 800, letterSpacing: 2 }}>
-              NEWSLETTER
-            </Typography>
-            <Typography variant="h4" fontWeight={950} sx={{ mb: 2, fontSize: { xs: "1.8rem", md: "2.4rem" } }}>
-              Stay Ahead of the Tech Curve
-            </Typography>
-            <Typography variant="body2" sx={{ color: currentTheme.text, mb: 4, opacity: 0.9 }}>
-              Get curated reviews, exclusive coupon codes, and custom match recommendations.
-            </Typography>
-
-            {newsletterSubscribed ? (
-              <Box sx={{ py: 2 }}>
-                <Chip icon={<DoneAll sx={{ color: "#ffffff !important" }} />} label="Successfully Subscribed!" color="success" sx={{ fontSize: "1rem", py: 2.5, px: 1.5, fontWeight: 700 }} />
-              </Box>
-            ) : (
-              <Box component="form" onSubmit={handleSubscribe} sx={{ display: "flex", justifyContent: "center" }}>
-                <TextField
-                  placeholder="Enter email address"
-                  variant="outlined"
-                  value={emailInput}
-                  onChange={(e) => setEmailInput(e.target.value)}
-                  required
-                  type="email"
-                  sx={{
-                    backgroundColor: "rgba(255, 255, 255, 0.08)",
-                    borderRadius: "12px",
-                    maxWidth: 400,
-                    width: "100%",
-                    mr: 2,
-                    "& .MuiOutlinedInput-root": {
-                      color: "#ffffff",
-                      "& fieldset": {
-                        borderColor: "rgba(255, 255, 255, 0.2)",
-                        borderRadius: "12px"
-                      },
-                      "&:hover fieldset": {
-                        borderColor: currentTheme.secondary
-                      },
-                      "&.Mui-focused fieldset": {
-                        borderColor: currentTheme.secondary
-                      }
-                    }
-                  }}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton type="submit" sx={{ color: currentTheme.secondary }}>
-                          <Send />
-                        </IconButton>
-                      </InputAdornment>
-                    )
-                  }}
-                />
-              </Box>
-            )}
-          </Box>
-        </Paper>
-      </Container>
-
     </Box>
   );
 };
