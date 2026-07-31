@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Container, Paper, Typography, TextField, Button, Alert, Snackbar, Box, Stack, CircularProgress } from "@mui/material";
-import { registerUser } from "../utils/auth";
 import { LockOpen } from "@mui/icons-material";
+import axios from "axios";
 
 const Signup = ({ currentUser }) => {
   const navigate = useNavigate();
@@ -14,12 +14,14 @@ const Signup = ({ currentUser }) => {
     }
   }, [currentUser, navigate]);
 
-  // Form states
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  // Form state using useState object
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    mobile: "",
+    password: "",
+    confirmPassword: "",
+  });
 
   // UI state
   const [loading, setLoading] = useState(false);
@@ -31,10 +33,19 @@ const Signup = ({ currentUser }) => {
     setSnackbarOpen(false);
   };
 
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     setLoading(true);
+
+    const { name, email, mobile, password, confirmPassword } = formData;
 
     // Basic Validation
     if (!name.trim()) {
@@ -64,23 +75,36 @@ const Signup = ({ currentUser }) => {
     }
 
     try {
-      const res = await registerUser(name, email, mobile, password);
-      setSuccessMsg(res.message || "User registered successfully");
-      setSnackbarOpen(true);
-      
-      // Clear inputs
-      setName("");
-      setEmail("");
-      setMobile("");
-      setPassword("");
-      setConfirmPassword("");
+      // POST request directly using axios to backend running on port 5000
+      const response = await axios.post("http://localhost:5000/api/users/signup", {
+        name,
+        email,
+        mobile,
+        password,
+      });
 
-      // Redirect to login page after successful registration
-      setTimeout(() => {
-        navigate("/login");
-      }, 1200);
+      if (response.data && response.data.success) {
+        setSuccessMsg(response.data.message || "User registered successfully");
+        setSnackbarOpen(true);
+
+        // Clear form data
+        setFormData({
+          name: "",
+          email: "",
+          mobile: "",
+          password: "",
+          confirmPassword: "",
+        });
+
+        // Redirect to login page after successful registration
+        setTimeout(() => {
+          navigate("/login");
+        }, 1200);
+      } else {
+        setErrorMsg(response.data.message || "Registration failed");
+      }
     } catch (err) {
-      setErrorMsg(err.message || "Registration failed. Please try again.");
+      setErrorMsg(err.response?.data?.message || err.message || "Registration failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -141,29 +165,32 @@ const Signup = ({ currentUser }) => {
               <TextField
                 fullWidth
                 label="Full Name"
+                name="name"
                 variant="outlined"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                value={formData.name}
+                onChange={handleChange}
                 required
                 disabled={loading}
               />
               <TextField
                 fullWidth
                 label="Email Address"
+                name="email"
                 type="email"
                 variant="outlined"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={formData.email}
+                onChange={handleChange}
                 required
                 disabled={loading}
               />
               <TextField
                 fullWidth
                 label="Mobile Number"
+                name="mobile"
                 type="tel"
                 variant="outlined"
-                value={mobile}
-                onChange={(e) => setMobile(e.target.value)}
+                value={formData.mobile}
+                onChange={handleChange}
                 placeholder="10-digit number"
                 required
                 disabled={loading}
@@ -171,20 +198,22 @@ const Signup = ({ currentUser }) => {
               <TextField
                 fullWidth
                 label="Password"
+                name="password"
                 type="password"
                 variant="outlined"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value={formData.password}
+                onChange={handleChange}
                 required
                 disabled={loading}
               />
               <TextField
                 fullWidth
                 label="Confirm Password"
+                name="confirmPassword"
                 type="password"
                 variant="outlined"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
+                value={formData.confirmPassword}
+                onChange={handleChange}
                 required
                 disabled={loading}
               />
