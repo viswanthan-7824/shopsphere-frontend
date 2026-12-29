@@ -58,7 +58,7 @@ const Profile = ({ currentUser, onLogout }) => {
               {currentUser.name}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Gadget World Member
+              ShopSphere Member
             </Typography>
           </Box>
 

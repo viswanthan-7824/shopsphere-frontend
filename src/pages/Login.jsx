@@ -101,10 +101,10 @@ const Login = ({ currentUser, onLogin }) => {
               <Lock sx={{ fontSize: 28 }} />
             </Box>
             <Typography variant="h5" fontWeight={800} color="primary.main">
-              Login to Gadget World
+              Login to ShopSphere
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-              Access your premium gadgets e-store
+              Access your premium accessories e-store
             </Typography>
           </Box>
 

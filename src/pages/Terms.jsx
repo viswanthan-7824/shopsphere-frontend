@@ -38,7 +38,7 @@ const Terms = () => {
           >
             <Warning color="warning" />
             <Typography variant="body2" color="text.secondary">
-              <strong>DEMONSTRATION NOTE:</strong> Gadget World is a frontend portfolio application. All products, prices, checkouts, and accounts are simulated. No real currency is processed, and no items will be shipped.
+              <strong>DEMONSTRATION NOTE:</strong> ShopSphere is a frontend portfolio application. All products, prices, checkouts, and accounts are simulated. No real currency is processed, and no items will be shipped.
             </Typography>
           </Paper>
 
@@ -54,7 +54,7 @@ const Terms = () => {
                 1. Introduction
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                Welcome to Gadget World. By browsing this website and registering an account, you agree to comply with and be bound by the following terms of use, which govern Gadget World's relationship with you regarding this demo platform.
+                Welcome to ShopSphere. By browsing this website and registering an account, you agree to comply with and be bound by the following terms of use, which govern ShopSphere's relationship with you regarding this demo platform.
               </Typography>
             </Box>
 
@@ -72,7 +72,7 @@ const Terms = () => {
                 3. Products and Pricing
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                Pricing shown on Gadget World is formatted in Indian Rupees (₹). While we strive for realistic product catalogs, descriptions, and ratings, we do not warrant that product descriptions or pricing list values are free of typographical errors.
+                Pricing shown on ShopSphere is formatted in Indian Rupees (₹). While we strive for realistic product catalogs, descriptions, and ratings, we do not warrant that product descriptions or pricing list values are free of typographical errors.
               </Typography>
             </Box>
 

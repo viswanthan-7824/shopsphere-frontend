@@ -1,4 +1,4 @@
-// Product list data for Gadget World e-commerce platform
+// Product list data for ShopSphere e-commerce platform
 // Contains 40+ products across 10 categories: 
 // Smartphones, Laptops, Tablets, Smart Watches, Headphones, Earbuds, Cameras, Gaming, Accessories, Smart Home
 

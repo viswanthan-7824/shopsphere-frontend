@@ -27,10 +27,10 @@ const About = () => {
           }}
         >
           <Typography variant="h3" fontWeight={900} gutterBottom>
-            About Gadget World
+            About ShopSphere
           </Typography>
           <Typography variant="h6" sx={{ opacity: 0.95, fontWeight: 500, lineHeight: 1.6, maxWidth: 750 }}>
-            Gadget World is a modern online destination for discovering the latest smartphones, laptops, audio devices, smart watches, gaming products, cameras, tablets, and technology accessories.
+            ShopSphere is a modern online destination for discovering the latest smartphones, laptops, audio devices, smart watches, gaming products, cameras, tablets, and technology accessories.
           </Typography>
         </Paper>
 
@@ -62,7 +62,7 @@ const About = () => {
 
         {/* Why Choose us section */}
         <Typography variant="h4" fontWeight={800} sx={{ mb: 4, textAlign: "center" }} color="text.primary">
-          Why Choose Gadget World
+          Why Choose ShopSphere
         </Typography>
         <Grid container spacing={3}>
           {chooseItems.map((item, index) => {

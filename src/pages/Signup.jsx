@@ -155,7 +155,7 @@ const Signup = ({ currentUser }) => {
               Create Account
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-              Join Gadget World to browse and buy gadgets
+              Join ShopSphere to browse and buy accessories
             </Typography>
           </Box>
 

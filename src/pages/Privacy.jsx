@@ -35,7 +35,7 @@ const Privacy = () => {
                 1. Information Collection
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                Gadget World is a frontend portfolio application. We do not gather, store, or transmit any personal identification info to external servers. Your name, email, mobile number, and password keys are kept entirely inside your own browser window.
+                ShopSphere is a frontend portfolio application. We do not gather, store, or transmit any personal identification info to external servers. Your name, email, mobile number, and password keys are kept entirely inside your own browser window.
               </Typography>
             </Box>
 

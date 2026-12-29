@@ -83,7 +83,7 @@ const OrderSuccess = () => {
             Order Placed Successfully!
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ mb: 4, maxWidth: 500, mx: "auto" }}>
-            Thank you for shopping at Gadget World. Your order has been registered and is being prepared for dispatch.
+            Thank you for shopping at ShopSphere. Your order has been registered and is being prepared for dispatch.
           </Typography>
 
           <Grid container spacing={3} sx={{ textAlign: "left", mb: 4 }}>

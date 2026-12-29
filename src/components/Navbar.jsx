@@ -109,7 +109,7 @@ const Navbar = ({ cart = [], wishlist = [], currentUser, onLogout }) => {
         <Stack direction="row" alignItems="center" spacing={1}>
           <Devices sx={{ color: "primary.main", fontSize: 24 }} />
           <Typography variant="h6" fontWeight={900} color="primary.main">
-            Gadget<span style={{ color: "#38bdf8", fontWeight: 400 }}>World</span>
+            Shop<span style={{ color: "#38bdf8", fontWeight: 400 }}>Sphere</span>
           </Typography>
         </Stack>
         <IconButton onClick={handleDrawerToggle}>
@@ -220,7 +220,7 @@ const Navbar = ({ cart = [], wishlist = [], currentUser, onLogout }) => {
                     fontFamily: "'Outfit', 'Inter', sans-serif"
                   }}
                 >
-                  Gadget<span style={{ color: "#38bdf8", fontWeight: 400 }}>World</span>
+                  Shop<span style={{ color: "#38bdf8", fontWeight: 400 }}>Sphere</span>
                 </Typography>
               </Stack>
             </Stack>

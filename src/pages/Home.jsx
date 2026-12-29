@@ -31,7 +31,7 @@ const colorThemes = [
 ];
 
 const testimonials = [
-  { name: "Aarav Sharma", role: "Tech Reviewer", text: "Gadget World offers some of the most competitive prices combined with extremely reliable customer support. Highly recommended!", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" },
+  { name: "Aarav Sharma", role: "Tech Reviewer", text: "ShopSphere offers some of the most competitive prices combined with extremely reliable customer support. Highly recommended!", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" },
   { name: "Meera Nair", role: "UI Designer", text: "The delivery is fast and packaging is premium. The laptop stand and keyboard I ordered are absolutely top quality.", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" },
   { name: "Kabir Verma", role: "Gaming Enthusiast", text: "Matched my VR headset through their matching quiz. Fits my budget perfectly and works incredibly well.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150" }
 ];

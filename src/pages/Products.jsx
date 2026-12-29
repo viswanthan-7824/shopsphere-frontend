@@ -161,10 +161,10 @@ const Products = ({ wishlist, onToggleWishlist, onAddToCart }) => {
           <Grid container spacing={2} alignItems="center">
             <Grid item xs={12} md={7}>
               <Typography variant="h4" fontWeight={900} gutterBottom color="primary.main">
-                Explore Tech Gadgets
+                Explore Accessories
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Find the finest premium tech gadgets tailored for you
+                Find the finest premium accessories tailored for you
               </Typography>
             </Grid>
             <Grid item xs={12} md={5}>

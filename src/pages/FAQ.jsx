@@ -4,7 +4,7 @@ import { ExpandMore, Help } from "@mui/icons-material";
 
 const faqs = [
   {
-    q: "How do I create a Gadget World account?",
+    q: "How do I create a ShopSphere account?",
     a: "Creating an account is simple! Go to the 'Signup' tab in the top navigation bar, enter your name, email address, mobile number, and set a password. After clicking register, you can immediately log in to access shopping features.",
   },
   {
@@ -40,7 +40,7 @@ const faqs = [
     a: "Standard delivery ranges between 2 to 5 business days depending on geographical location. Simulated orders qualify for FREE shipping if the subtotal is above ₹20,000.",
   },
   {
-    q: "How can I contact Gadget World?",
+    q: "How can I contact ShopSphere?",
     a: "You can navigate to our Contact page to fill in a feedback form or email us directly at viswanthan7824@gmail.com. We also offer telephone lines for urgent queries.",
   },
 ];

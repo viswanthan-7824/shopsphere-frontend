@@ -29,10 +29,10 @@ const Footer = () => {
           {/* Brand Info */}
           <Grid item xs={12} md={4}>
             <Typography variant="h6" fontWeight={800} sx={{ mb: 2, fontSize: "1.4rem" }}>
-              Gadget World
+              ShopSphere
             </Typography>
             <Typography variant="body2" sx={{ opacity: 0.85, mb: 2, lineHeight: 1.6, maxWidth: 300 }}>
-              Your destination for the latest gadgets and technology. Find smartphones, laptops, wearables, and more.
+              Your destination for the latest accessories and technology. Find smartphones, laptops, wearables, and more.
             </Typography>
             <Stack direction="row" spacing={1}>
               <IconButton color="inherit" aria-label="Facebook" href="https://facebook.com" target="_blank">
@@ -120,7 +120,7 @@ const Footer = () => {
         <Grid container justifyContent="space-between" alignItems="center">
           <Grid item xs={12} sm={6}>
             <Typography variant="body2" sx={{ opacity: 0.7, textAlign: { xs: "center", sm: "left" } }}>
-              © 2026 Gadget World. All Rights Reserved.
+              © 2026 ShopSphere. All Rights Reserved.
             </Typography>
           </Grid>
           <Grid item xs={12} sm={6} sx={{ mt: { xs: 1, sm: 0 } }}>

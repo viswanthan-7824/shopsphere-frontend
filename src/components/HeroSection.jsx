@@ -82,7 +82,7 @@ const HeroSection = () => {
                   textShadow: "0 2px 10px rgba(0,0,0,0.2)",
                 }}
               >
-                Gadget<span style={{ color: "#38bdf8" }}> World</span>
+                Shop<span style={{ color: "#38bdf8" }}>Sphere</span>
               </Typography>
 
               {/* Subheading */}
@@ -96,7 +96,7 @@ const HeroSection = () => {
                   fontFamily: "'Outfit', 'Inter', sans-serif",
                 }}
               >
-                Premium Quality Gadgets in One Place
+                Premium Quality Accessories in One Place
               </Typography>
 
               {/* Description */}
@@ -111,7 +111,7 @@ const HeroSection = () => {
                   fontWeight: 400,
                 }}
               >
-                Discover the latest smartphones, laptops, smartwatches, tablets, headphones, and accessories from trusted brands. Gadget World offers premium products, secure shopping, affordable prices, and fast delivery—all in one place.
+                Discover the latest smartphones, laptops, smartwatches, tablets, headphones, and accessories from trusted brands. ShopSphere offers premium products, secure shopping, affordable prices, and fast delivery—all in one place.
               </Typography>
 
               {/* Buttons */}
@@ -227,7 +227,7 @@ const HeroSection = () => {
                 <Box
                   component="img"
                   src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&auto=format&fit=crop&q=80"
-                  alt="Gadget World Premium Showcase"
+                  alt="ShopSphere Premium Showcase"
                   sx={{
                     width: "100%",
                     height: { xs: 280, sm: 340, md: 380 },
@@ -270,7 +270,7 @@ const HeroSection = () => {
                         Top Rated Tech
                       </Typography>
                       <Typography variant="caption" color="#94a3b8">
-                        72+ Premium Gadgets Available
+                        72+ Premium Accessories Available
                       </Typography>
                     </Box>
                   </Stack>
